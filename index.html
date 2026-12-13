@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="التجربة — كافيه ومطعم في حلوان. اطلب أونلاين أو احجز ترابيزتك.">
+  <title>التجربة | كافيه ومطعم في حلوان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="customer">
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="#" aria-label="التجربة - الصفحة الرئيسية">
+        <span class="logo-badge" aria-hidden="true">T</span>
+        <span class="brand-copy"><strong>التجربة</strong><small>كافيه ومطعم</small></span>
+      </a>
+      <span class="location-pill">📍 حلوان</span>
+      <nav class="quick-jumps" aria-label="روابط سريعة">
+        <a id="quick-order-link" class="quick-jump hidden" href="#tracker-section">📦 متابعة الطلب</a>
+        <a id="quick-res-link" class="quick-jump hidden" href="#reservation-section">🪑 متابعة الحجز</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow">قهوة مظبوطة.. وأكل معمول بحب</span>
+          <h1>كل يوم له <span>تجربته</span></h1>
+          <p>من أول فنجان قهوة لآخر لقمة حلوة، مستنيينك في التجربة — حلوان.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#menu-section">🍽️ المنيو والطلب أونلاين</a>
+            <a class="button button-light" href="#reservation-section">🪑 احجز ترابيزتك</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-art-ring"></div>
+          <div class="hero-cup">☕<span>EL-TAGROBA</span></div>
+          <span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracker-section" class="section tracker-section hidden">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">إحنا معاك خطوة بخطوة</span><h2>متابعة طلبك</h2></div>
+          <button id="forget-order" class="text-button" type="button">إخفاء المتابعة</button>
+        </div>
+        <div id="order-tracker-card" class="surface tracker-card"></div>
+      </div>
+    </section>
+
+    <section id="reservation-section" class="section reservation-section">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="eyebrow">قعدتك علينا</span><h2>احجز ترابيزتك</h2></div>
+          <p>اختار معادك وسيب الباقي علينا.</p>
+        </div>
+        <div class="reservation-layout">
+          <form id="reservation-form" class="surface booking-form">
+            <div class="form-grid">
+              <label>عدد الأفراد
+                <select name="guests" required>
+                  <option value="2">فردين</option><option value="4">4 أفراد</option>
+                  <option value="6">6 أفراد</option><option value="8">8 أفراد أو أكثر</option>
+                </select>
+              </label>
+              <label>مكان القعدة
+                <select name="zone" required>
+                  <option>صالة داخلية</option><option>أوت دور</option><option>منطقة هادئة</option>
+                </select>
+              </label>
+              <label>التاريخ
+                <input name="date" type="date" required>
+              </label>
+              <label>الوقت
+                <input name="time" type="time" required>
+              </label>
+              <label>الاسم
+                <input name="customerName" type="text" maxlength="70" autocomplete="name" placeholder="اسمك" required>
+              </label>
+              <label>رقم الموبايل
+                <input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+              </label>
+              <label class="form-span">ملاحظات (اختياري)
+                <textarea name="notes" rows="3" maxlength="300" placeholder="عيد ميلاد، جلسة عمل..."></textarea>
+              </label>
+            </div>
+            <button class="button button-primary button-wide" type="submit">تأكيد طلب الحجز</button>
+            <p class="form-note">الحجز بيتأكد بعد مراجعة فريقنا، وهنبلغك بالتفاصيل.</p>
+          </form>
+          <aside id="reservation-tracker" class="surface reservation-tracker hidden" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu-section" class="section menu-section">
+      <div class="container">
+        <div class="section-heading menu-heading">
+          <div><span class="eyebrow">طازة ومتحضر مخصوص</span><h2>منيو التجربة</h2></div>
+          <label class="search-box"><span>⌕</span><input id="menu-search" type="search" placeholder="بتدور على إيه؟" aria-label="ابحث في المنيو"></label>
+        </div>
+        <div class="menu-layout">
+          <div class="menu-main-content">
+            <div id="category-pills" class="category-pills" role="tablist" aria-label="أقسام المنيو"></div>
+            <div class="order-options surface">
+              <div class="order-type-options" role="group" aria-label="طريقة الاستلام">
+                <label><input type="radio" name="orderType" value="dine-in"><span>🍽️ صالة</span></label>
+                <label><input type="radio" name="orderType" value="takeaway" checked><span>🥡 تيك أواي</span></label>
+                <label><input type="radio" name="orderType" value="delivery"><span>🛵 دليفري</span></label>
+              </div>
+              <label id="customer-table-wrap" class="compact-field hidden">رقم الترابيزة<input id="customer-table" name="tableName" form="checkout-form" type="text" maxlength="8" placeholder="مثال T3"></label>
+              <p id="delivery-hint" class="delivery-hint hidden">التوصيل داخل حلوان — 15 جنيه</p>
+            </div>
+            <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+            <div id="menu-empty" class="empty-state hidden">مفيش أصناف مطابقة لبحثك دلوقتي.</div>
+          </div>
+          <aside id="cart-aside" class="cart-aside surface" aria-label="سلة الطلب">
+            <div class="cart-header">
+              <div><span class="eyebrow">اختياراتك</span><h2>سلة الطلب</h2></div>
+              <button id="close-cart" class="icon-button cart-close" type="button" aria-label="إغلاق السلة">✕</button>
+            </div>
+            <div id="cart-items" class="cart-items"></div>
+            <div id="cart-empty" class="cart-empty">لسه ما اخترتش حاجة 🍰</div>
+            <div class="cart-summary">
+              <div><span>المجموع</span><strong id="cart-subtotal">0 ج.م</strong></div>
+              <div id="cart-delivery-row" class="hidden"><span>التوصيل</span><strong>15 ج.م</strong></div>
+              <div class="cart-total"><span>الإجمالي</span><strong id="cart-total">0 ج.م</strong></div>
+            </div>
+            <form id="checkout-form" class="checkout-form">
+              <label>اسمك<input name="customerName" type="text" maxlength="70" autocomplete="name" placeholder="الاسم" required></label>
+              <label>رقم الموبايل<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="01xxxxxxxxx" required></label>
+              <label id="delivery-address-wrap" class="hidden">عنوان التوصيل<input name="address" type="text" maxlength="180" placeholder="العنوان داخل حلوان"></label>
+              <button class="button button-primary button-wide" type="submit">تأكيد الطلب <span id="checkout-total">0 ج.م</span></button>
+              <p class="form-note">الدفع عند الاستلام أو في الكاشير.</p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cart-backdrop" class="cart-backdrop hidden"></div>
+  <button id="mobile-cart-bar" class="mobile-cart-bar hidden" type="button">
+    <span>🛒 السلة <b id="mobile-cart-count">0</b></span><strong id="mobile-cart-total">0 ج.م</strong><span>عرض</span>
+  </button>
+  <footer class="site-footer"><div class="container footer-inner"><span>التجربة © <span id="current-year"></span> — حلوان</span><a href="admin.html">لوحة الإدارة</a></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
